@@ -16,7 +16,7 @@ namespace CreationMenu {
                 currentCategory.pop_back();
             } else {
                 currentCategory.clear();
-                UI::ShowMenu(MenuId::Start);
+                UI::ShowMenu(MenuId::Select);
             }
         }
     }
