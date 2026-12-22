@@ -38,9 +38,4 @@ namespace StartMenu {
     {
         menu.Show();
     }
-
-    void Shutdown()
-    {
-        // UI::Shutdown() handles unloading.
-    }
 }

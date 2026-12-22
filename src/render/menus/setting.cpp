@@ -41,14 +41,4 @@ namespace SettingsMenu {
 
         UI::AddMenu(MenuId::Settings, &menu);
     }
-
-    void Show()
-    {
-        menu.Show();
-    }
-
-    void Shutdown()
-    {
-        // UI::Shutdown() handles unloading.
-    }
 }
