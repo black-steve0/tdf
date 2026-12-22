@@ -9,6 +9,7 @@
 #include <string>
 
 #include "render/render.cpp"
+#include "render/input.h"
 
 int main() {
   InitWindow(1280, 720, "tdf");
@@ -42,9 +43,7 @@ int main() {
     return 1;
 
   // Initialize menus
-  StartMenu::Initialize(base);
-  SettingsMenu::Initialize(base);
-  UI::Initialize(context);
+  UI::Initialize(context, base);
 
   StartMenu::Show();
 
@@ -72,6 +71,8 @@ int main() {
       context->ProcessMouseButtonUp(1, mods);
     if (const float wheel = GetMouseWheelMove(); wheel != 0.0f)
       context->ProcessMouseWheel(-wheel, mods);
+
+    UIInput::ProcessKeyboard(context, mods);
 
     context->Update();
 

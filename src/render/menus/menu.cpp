@@ -5,6 +5,10 @@
 
 namespace {
   std::unordered_map<MenuId, Menu*> menus;
+  std::vector<std::function<void(const std::string&)>>& initializers() {
+    static std::vector<std::function<void(const std::string&)>> value;
+    return value;
+  }
 }
 
 bool Menu::Load(Rml::Context *context) {
@@ -105,6 +109,10 @@ void Menu::ProcessEvent(Rml::Event &event) {
 
 void UI::AddMenu(MenuId id, Menu *menu) { menus[id] = menu; }
 
+void UI::RegisterInitializer(std::function<void(const std::string&)> initializer) {
+  initializers().push_back(std::move(initializer));
+}
+
 void UI::ShowMenu(MenuId id) {
   for (auto &[otherId, menu] : menus) {
     if (otherId != id)
@@ -120,7 +128,10 @@ void UI::HideMenu(MenuId id) {
     it->second->Hide();
 }
 
-void UI::Initialize(Rml::Context *context) {
+void UI::Initialize(Rml::Context *context, const std::string& base) {
+  for (const auto& initializer : initializers())
+    initializer(base);
+
   for (auto &[id, menu] : menus)
     menu->Load(context);
 }

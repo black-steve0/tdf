@@ -1,0 +1,39 @@
+<rml>
+<head>
+    <title>tdf new save</title>
+    <link type="text/rcss" href="ui.rcss"/>
+    <link type="text/rcss" href="create.rcss"/>
+</head>
+<body>
+    <div class="page">
+
+        <div class="page-title">NEW SAVE</div>
+
+        <form id="new-save">
+            <div class="label">NAME</div>
+            <input type="text" name="name" id="save-name" maxlength="32"/>
+
+            <!-- Map names are placeholders -->
+            <div class="label">MAP</div>
+            <div class="choices">
+                <label class="choice"><input type="radio" name="map" value="green_valley" checked/>Green Valley</label>
+                <label class="choice"><input type="radio" name="map" value="frozen_pass"/>Frozen Pass</label>
+                <label class="choice"><input type="radio" name="map" value="dust_canyon"/>Dust Canyon</label>
+            </div>
+
+            <div class="label">DIFFICULTY</div>
+            <div class="choices">
+                <label class="choice"><input type="radio" name="difficulty" value="easy"/>Easy</label>
+                <label class="choice"><input type="radio" name="difficulty" value="normal" checked/>Normal</label>
+                <label class="choice"><input type="radio" name="difficulty" value="hard"/>Hard</label>
+            </div>
+        </form>
+
+        <div class="actions">
+            <div class="button back" id="btn-back">BACK</div>
+            <div class="button play" id="btn-start">CREATE</div>
+        </div>
+
+    </div>
+</body>
+</rml>

@@ -11,6 +11,8 @@
 enum class MenuId {
     Start,
     Settings,
+    Select,
+    Create,
 };
 
 class Menu : public Rml::EventListener {
@@ -48,7 +50,8 @@ namespace UI {
     void AddMenu(MenuId id, Menu* menu);
     void ShowMenu(MenuId id);
     void HideMenu(MenuId id);
-    void Initialize(Rml::Context* context);
+    void RegisterInitializer(std::function<void(const std::string& base)> initializer);
+    void Initialize(Rml::Context* context, const std::string& base);
     void Shutdown();
 }
 
@@ -62,4 +65,8 @@ namespace SettingsMenu {
     void Initialize(const std::string& base);
     void Show();
     void Shutdown();
+}
+
+namespace SelectionMenu {
+    void Initialize(const std::string& base);
 }

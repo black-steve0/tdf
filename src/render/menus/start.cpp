@@ -9,7 +9,7 @@ namespace StartMenu {
 
         void Play(const std::string&)
         {
-            std::cout << "Starting game\n";
+            UI::ShowMenu(MenuId::Select);
         }
 
         void Settings(const std::string&)
@@ -32,6 +32,13 @@ namespace StartMenu {
         menu.RegisterCallback("quit", Quit);
 
         UI::AddMenu(MenuId::Start, &menu);
+    }
+
+    namespace {
+        const bool registered = [] {
+            UI::RegisterInitializer([](const std::string& base) { Initialize(base); });
+            return true;
+        }();
     }
 
     void Show()

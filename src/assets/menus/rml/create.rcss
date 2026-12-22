@@ -1,0 +1,77 @@
+/* New save page. Loaded after ui.rcss. */
+
+.page-title {
+    margin-bottom: 30dp;
+    font-size: 56dp;
+    font-weight: bold;
+    letter-spacing: 6dp;
+    color: #f2f6ff;
+}
+
+form { display: block; width: 560dp; }
+
+.label {
+    margin: 18dp 0dp 8dp 0dp;
+    font-size: 14dp;
+    letter-spacing: 3dp;
+    color: #7f93b8;
+}
+
+input.text {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    height: 46dp;
+    padding: 12dp 14dp;
+    color: #ffffff;
+    background-color: #0e1830;
+    border: 2dp #2f4577;
+    border-radius: 6dp;
+    cursor: text;
+}
+
+input.text:focus { border-color: #6f93e6; }
+
+.choices {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+}
+
+.choice {
+    display: block;
+    width: 176dp;
+    padding: 12dp 0dp;
+    text-align: center;
+    background-color: #16223d;
+    border: 2dp #2f4577;
+    border-radius: 6dp;
+    cursor: pointer;
+}
+
+/* RCSS can't style the label from its checked child, so the radio itself shows the selection */
+.choice input.radio {
+    display: inline-block;
+    width: 12dp;
+    height: 12dp;
+    margin-right: 10dp;
+    border: 2dp #6f93e6;
+    border-radius: 8dp;
+}
+
+.choice input.radio:checked {
+    background-color: #8bf0b4;
+    border-color: #ffffff;
+}
+
+.choice:hover { border-color: #6f93e6; }
+
+.actions {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    width: 560dp;
+    margin-top: 30dp;
+}
+
+.actions .button { width: 270dp; }

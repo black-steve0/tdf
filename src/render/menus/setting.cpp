@@ -41,4 +41,11 @@ namespace SettingsMenu {
 
         UI::AddMenu(MenuId::Settings, &menu);
     }
+
+    namespace {
+        const bool registered = [] {
+            UI::RegisterInitializer([](const std::string& base) { Initialize(base); });
+            return true;
+        }();
+    }
 }
