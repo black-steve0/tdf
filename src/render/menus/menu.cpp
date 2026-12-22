@@ -1,0 +1,131 @@
+
+#include "menu.h"
+
+#include <unordered_map>
+
+namespace {
+  std::unordered_map<MenuId, Menu*> menus;
+}
+
+bool Menu::Load(Rml::Context *context) {
+  document = context->LoadDocument(path);
+
+  if (!document)
+    return false;
+
+  callbacks.clear();
+  for (const auto &registration : registrations)
+    Attach(registration.selector, registration.callback);
+
+  return true;
+}
+
+void Menu::SetClass(const std::string& id, const std::string& className, bool active) {
+    if (!document) return;
+
+    if (Rml::Element* element = document->GetElementById(id)) {
+        element->SetClass(className, active);
+    }
+}
+
+void Menu::RemoveClass(const std::string& id, const std::string& className) {
+    if (!document) return;
+
+    if (Rml::Element* element = document->GetElementById(id)) {
+        element->SetClass(className, false);
+    }
+}
+
+void Menu::RemoveClassFromAll(const std::string& targetClass, const std::string& classToRemove)
+{
+    if (!document) return;
+
+    Rml::ElementList elements;
+    document->GetElementsByClassName(elements, targetClass);
+
+    for (Rml::Element* element : elements) {
+        element->SetClass(classToRemove, false);
+    }
+}
+
+void Menu::Show() {
+  if (document)
+    document->Show();
+}
+
+void Menu::Hide() {
+  if (document)
+    document->Hide();
+}
+
+void Menu::Unload() {
+  if (document) {
+    document->Close();
+    document = nullptr;
+  }
+  callbacks.clear();
+}
+
+void Menu::RegisterCallback(const std::string &selector, Callback callback) {
+  registrations.push_back({selector, callback});
+
+  if (document)
+    Attach(selector, callback);
+}
+
+void Menu::Attach(const std::string &selector, const Callback &callback) {
+  if (auto *element = document->GetElementById(selector)) {
+    element->AddEventListener("click", this);
+    callbacks[element] = callback;
+    return;
+  }
+
+  Rml::ElementList elements;
+  document->QuerySelectorAll(elements, selector);
+  if (elements.empty())
+    document->QuerySelectorAll(elements, "." + selector);
+
+  for (auto *element : elements) {
+    element->AddEventListener("click", this);
+    callbacks[element] = callback;
+  }
+}
+
+void Menu::ProcessEvent(Rml::Event &event) {
+  if (event.GetType() != "click")
+    return;
+
+  auto *target = event.GetTargetElement();
+  auto it = callbacks.find(target);
+
+  if (it != callbacks.end() && it->second)
+    it->second(target->GetAttribute("value", Rml::String()));
+}
+
+
+void UI::AddMenu(MenuId id, Menu *menu) { menus[id] = menu; }
+
+void UI::ShowMenu(MenuId id) {
+  for (auto &[otherId, menu] : menus) {
+    if (otherId != id)
+      menu->Hide();
+  }
+
+  if (auto it = menus.find(id); it != menus.end())
+    it->second->Show();
+}
+
+void UI::HideMenu(MenuId id) {
+  if (auto it = menus.find(id); it != menus.end())
+    it->second->Hide();
+}
+
+void UI::Initialize(Rml::Context *context) {
+  for (auto &[id, menu] : menus)
+    menu->Load(context);
+}
+
+void UI::Shutdown() {
+  for (auto &[id, menu] : menus)
+    menu->Unload();
+}

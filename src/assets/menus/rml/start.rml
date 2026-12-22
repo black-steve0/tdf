@@ -1,0 +1,30 @@
+<rml>
+<head>
+    <title>tdf</title>
+    <link type="text/rcss" href="ui.rcss"/>
+</head>
+
+<body>
+    <div class="page">
+
+        <div class="header">
+            <div class="game-title">
+                Tower<span class="accent">De</span>Fense
+            </div>
+            <div class="tagline">hold the line</div>
+        </div>
+
+        <div class="menu">
+            <button id="play" class="button play">PLAY</button>
+            <button id="settings" class="button settings">SETTINGS</button>
+            <button id="quit" class="button quit">QUIT</button>
+        </div>
+
+        <div class="footer">
+            <div class="version">can't find the version of this build</div>
+            <div class="copyright">no copyright</div>
+        </div>
+
+    </div>
+</body>
+</rml>

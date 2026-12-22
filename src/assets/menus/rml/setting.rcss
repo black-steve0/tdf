@@ -1,0 +1,142 @@
+/* Extras for the settings page. Loaded after ui.rcss, which provides
+   .page, .header, .menu and .button. */
+
+.header {
+    margin-bottom: 30dp;
+}
+
+.page-title {
+    display: block;
+    font-size: 56dp;
+    font-weight: bold;
+    letter-spacing: 6dp;
+    color: #f2f6ff;
+}
+
+/* ---------- Layout: nav on the left, content on the right ---------- */
+
+.settings-layout {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+}
+
+.nav {
+    margin-right: 40dp;
+}
+
+.nav .button {
+    width: 240dp;
+}
+
+.divider {
+    display: block;
+    width: 160dp;
+    height: 2dp;
+    margin: 12dp 0dp;
+    background-color: #2f4577;
+}
+
+/* ---------- Category buttons ---------- */
+
+/* The category currently shown */
+.button.selected {
+    background-color: #24396a;
+    border-color: #6f93e6;
+    color: #ffffff;
+}
+
+/* Keybinds gets its own accent */
+.button.keybinds {
+    background-color: #6b4a14;
+    border-color: #e0a63a;
+    color: #fff3d6;
+}
+
+.button.keybinds:hover {
+    background-color: #8f6419;
+    border-color: #ffcf6e;
+    color: #ffffff;
+}
+
+.button.keybinds:active {
+    background-color: #4d350e;
+}
+
+.button.keybinds.selected {
+    background-color: #8f6419;
+    border-color: #ffcf6e;
+    color: #ffffff;
+}
+
+/* Back is quieter than the category buttons */
+.nav .button.back {
+    width: 180dp;
+    font-size: 18dp;
+    background-color: transparent;
+    border-color: #2f4577;
+    color: #8da2c8;
+}
+
+.nav .button.back:hover {
+    background-color: #16223d;
+    color: #ffffff;
+}
+
+/* ---------- Content area and hidden panels ---------- */
+
+.content {
+    display: block;
+    width: 560dp;
+    min-height: 340dp;
+    padding: 24dp;
+    background-color: #0e1830cc;
+    border: 2dp #2f4577;
+    border-radius: 8dp;
+}
+
+/* Panels are hidden by default; add the "active" class to show one */
+.panel {
+    display: none;
+}
+
+.panel.active {
+    display: block;
+}
+
+.panel-title {
+    display: block;
+    margin-bottom: 14dp;
+    font-size: 28dp;
+    font-weight: bold;
+    letter-spacing: 3dp;
+    color: #f2f6ff;
+}
+
+.row {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10dp 0dp;
+    border-bottom: 1dp #22335a;
+}
+
+.row .name {
+    color: #cdd9f0;
+}
+
+.row .value {
+    color: #7f93b8;
+}
+
+/* Keycap look for the keybinds panel */
+.row .key {
+    padding: 4dp 14dp;
+    font-size: 15dp;
+    font-weight: bold;
+    color: #ffffff;
+    background-color: #16223d;
+    border: 2dp #6f93e6;
+    border-radius: 4dp;
+}

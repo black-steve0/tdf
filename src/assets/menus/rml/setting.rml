@@ -1,0 +1,115 @@
+<rml>
+<head>
+    <title>tdf settings</title>
+    <link type="text/rcss" href="ui.rcss"/>
+    <link type="text/rcss" href="setting.rcss"/>
+</head>
+<body>
+    <div class="page">
+
+        <div class="header">
+            <div class="page-title">SETTINGS</div>
+            <div class="tagline">pick a category</div>
+        </div>
+
+        <div class="settings-layout">
+
+            <!-- Left side: category buttons -->
+            <div class="menu nav">
+                <div class="button open selected" id="general-button" value="general">GENERAL</div>
+                <div class="button open" id="video-button" value="video">VIDEO</div>
+                <div class="button open" id="audio-button" value="audio">AUDIO</div>
+
+                <div class="divider"></div>
+
+                <div class="button open keybinds" id="keybinds-button" value="keybinds">KEYBINDS</div>
+
+                <div class="divider"></div>
+
+                <div class="button back">BACK</div>
+            </div>
+
+            <!-- Right side: one panel per category -->
+            <div class="content">
+
+                <div class="panel active" id="general">
+                    <div class="panel-title">GENERAL</div>
+                    <div class="row">
+                        <span class="name">Language</span>
+                        <span class="value">English</span>
+                    </div>
+                    <div class="row">
+                        <span class="name">Show hints</span>
+                        <span class="value">On</span>
+                    </div>
+                    <div class="row">
+                        <span class="name">Autosave</span>
+                        <span class="value">On</span>
+                    </div>
+                </div>
+
+                <div class="panel" id="video">
+                    <div class="panel-title">VIDEO</div>
+                    <div class="row">
+                        <span class="name">Resolution</span>
+                        <span class="value">1920 x 1080</span>
+                    </div>
+                    <div class="row">
+                        <span class="name">Display mode</span>
+                        <span class="value">Fullscreen</span>
+                    </div>
+                    <div class="row">
+                        <span class="name">VSync</span>
+                        <span class="value">On</span>
+                    </div>
+                    <div class="row">
+                        <span class="name">Frame rate limit</span>
+                        <span class="value">144</span>
+                    </div>
+                </div>
+
+                <div class="panel" id="audio">
+                    <div class="panel-title">AUDIO</div>
+                    <div class="row">
+                        <span class="name">Master volume</span>
+                        <span class="value">100%</span>
+                    </div>
+                    <div class="row">
+                        <span class="name">Music volume</span>
+                        <span class="value">70%</span>
+                    </div>
+                    <div class="row">
+                        <span class="name">Effects volume</span>
+                        <span class="value">80%</span>
+                    </div>
+                </div>
+
+                <div class="panel" id="keybinds">
+                    <div class="panel-title">KEYBINDS</div>
+                    <div class="row">
+                        <span class="name">Move up</span>
+                        <span class="key">W</span>
+                    </div>
+                    <div class="row">
+                        <span class="name">Move left</span>
+                        <span class="key">A</span>
+                    </div>
+                    <div class="row">
+                        <span class="name">Move down</span>
+                        <span class="key">S</span>
+                    </div>
+                    <div class="row">
+                        <span class="name">Move right</span>
+                        <span class="key">D</span>
+                    </div>
+                    <div class="row">
+                        <span class="name">Pause</span>
+                        <span class="key">ESC</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</body>
+</rml>
