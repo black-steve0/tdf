@@ -1,3 +1,4 @@
+#include "globals.h"
 #include "rlImGui.h"
 #include <imgui.h>
 #include <raylib.h>
@@ -45,7 +46,7 @@ int main() {
   // Initialize menus
   UI::Initialize(context, base);
 
-  StartMenu::Show();
+  UI::ShowMenu(MenuId::Start);
 
   while (!WindowShouldClose() && !quitRequested) {
     int mods = 0;
@@ -77,13 +78,19 @@ int main() {
     context->Update();
 
     BeginDrawing();
-    ClearBackground(RAYWHITE);
+    
+    if (inGame) {
+    	render();
+    } else {
+    	ClearBackground(RAYWHITE);
+    }
 
     rlDrawRenderBatchActive();
 
     render_interface.BeginFrame();
     context->Render();
     render_interface.EndFrame();
+
 
     rlImGuiBegin();
     // ImGui::ShowDemoWindow();

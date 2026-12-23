@@ -19,6 +19,17 @@ namespace CreationMenu {
                 UI::ShowMenu(MenuId::Select);
             }
         }
+
+        void StartGame() {
+            UI::ShowMenu(MenuId::InGame);
+            inGame = true;
+            running = true;
+        }
+
+        void Create(const std::string&) {
+	        // Temporary skip
+            StartGame();
+        }
     }
 
     void Initialize(const std::string& base)
@@ -27,6 +38,7 @@ namespace CreationMenu {
 
         // menu.RegisterCallback("open", Open);
         menu.RegisterCallback("back", Back);
+        menu.RegisterCallback("btn-start", Create);
 
         UI::AddMenu(MenuId::Create, &menu);
     }

@@ -5,6 +5,7 @@
 
 namespace {
   std::unordered_map<MenuId, Menu*> menus;
+  std::unordered_map<MenuId, MenuId> returnTargets;
   std::vector<std::function<void(const std::string&)>>& initializers() {
     static std::vector<std::function<void(const std::string&)>> value;
     return value;
@@ -29,6 +30,14 @@ void Menu::SetClass(const std::string& id, const std::string& className, bool ac
 
     if (Rml::Element* element = document->GetElementById(id)) {
         element->SetClass(className, active);
+    }
+}
+
+void Menu::AddClass(const std::string& id, const std::string& className) {
+    if (!document) return;
+
+    if (Rml::Element* element = document->GetElementById(id)) {
+        element->SetClass(className, true);
     }
 }
 
@@ -113,7 +122,9 @@ void UI::RegisterInitializer(std::function<void(const std::string&)> initializer
   initializers().push_back(std::move(initializer));
 }
 
-void UI::ShowMenu(MenuId id) {
+void UI::ShowMenu(MenuId id, MenuId returnTo) {
+  returnTargets[id] = returnTo;
+
   for (auto &[otherId, menu] : menus) {
     if (otherId != id)
       menu->Hide();
@@ -126,6 +137,14 @@ void UI::ShowMenu(MenuId id) {
 void UI::HideMenu(MenuId id) {
   if (auto it = menus.find(id); it != menus.end())
     it->second->Hide();
+}
+
+void UI::Back(MenuId from) {
+  MenuId target = MenuId::Start;
+  if (auto it = returnTargets.find(from); it != returnTargets.end())
+    target = it->second;
+
+  ShowMenu(target);
 }
 
 void UI::Initialize(Rml::Context *context, const std::string& base) {

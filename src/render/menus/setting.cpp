@@ -16,7 +16,7 @@ namespace SettingsMenu {
                 currentCategory.pop_back();
             } else {
                 currentCategory.clear();
-                UI::ShowMenu(MenuId::Start);
+                UI::Back(MenuId::Settings);
             }
         }
 

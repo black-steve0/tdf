@@ -13,6 +13,7 @@ enum class MenuId {
     Settings,
     Select,
     Create,
+    InGame,
 };
 
 class Menu : public Rml::EventListener {
@@ -27,6 +28,7 @@ public:
     void Hide();
 
     void SetClass(const std::string& id, const std::string& className, bool active);
+    void AddClass(const std::string& id, const std::string& className);
     void RemoveClass(const std::string& id, const std::string& className);
     void RemoveClassFromAll(const std::string& targetClass, const std::string& classToRemove);
 
@@ -48,25 +50,10 @@ private:
 
 namespace UI {
     void AddMenu(MenuId id, Menu* menu);
-    void ShowMenu(MenuId id);
+    void ShowMenu(MenuId id, MenuId returnTo = MenuId::Start);
     void HideMenu(MenuId id);
+    void Back(MenuId from);
     void RegisterInitializer(std::function<void(const std::string& base)> initializer);
     void Initialize(Rml::Context* context, const std::string& base);
     void Shutdown();
-}
-
-namespace StartMenu {
-    void Initialize(const std::string& base);
-    void Show();
-    void Shutdown();
-}
-
-namespace SettingsMenu {
-    void Initialize(const std::string& base);
-    void Show();
-    void Shutdown();
-}
-
-namespace SelectionMenu {
-    void Initialize(const std::string& base);
 }

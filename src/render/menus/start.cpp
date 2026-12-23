@@ -40,9 +40,4 @@ namespace StartMenu {
             return true;
         }();
     }
-
-    void Show()
-    {
-        menu.Show();
-    }
 }
