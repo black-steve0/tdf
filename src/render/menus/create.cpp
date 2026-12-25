@@ -36,8 +36,7 @@ namespace CreationMenu {
     {
         menu.path = base + "assets/menus/rml/create.rml";
 
-        // menu.RegisterCallback("open", Open);
-        menu.RegisterCallback("back", Back);
+        menu.RegisterCallback("btn-back", Back);
         menu.RegisterCallback("btn-start", Create);
 
         UI::AddMenu(MenuId::Create, &menu);

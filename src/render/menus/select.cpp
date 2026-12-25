@@ -29,9 +29,8 @@ namespace SelectionMenu {
     {
         menu.path = base + "assets/menus/rml/select.rml";
 
-        menu.RegisterCallback("create", Create);
-        
-        menu.RegisterCallback("back", Back);
+        menu.RegisterCallback("btn-create", Create);
+        menu.RegisterCallback("btn-back", Back);
 
         UI::AddMenu(MenuId::Select, &menu);
     }

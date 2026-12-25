@@ -11,10 +11,13 @@
 
 #include "render/render.cpp"
 #include "render/input.h"
+#include "game.h"
 
 int main() {
   InitWindow(1280, 720, "tdf");
   SetTargetFPS(60);
+
+  Game game;
 
   rlImGuiSetup(true);
 
@@ -80,7 +83,7 @@ int main() {
     BeginDrawing();
     
     if (inGame) {
-    	render();
+    	render(game);
     } else {
     	ClearBackground(RAYWHITE);
     }
