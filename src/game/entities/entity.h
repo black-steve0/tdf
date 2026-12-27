@@ -1,7 +1,10 @@
 #pragma once
 
-#include "RmlUi/Core/Vector2.h"
+#include "RmlUi/Core/Vector3.h"
 
 struct Entity {
-	Rml::Vector2<int> position;
+	Rml::Vector3<float> position;
+
+	void draw();
+	void move(Rml::Vector3<float> direction);
 };

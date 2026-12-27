@@ -16,8 +16,11 @@ protected:
 	int ticks;
 
 public:
+	void createGame();
+	void loadGame();
 	Game();
+	void draw();
 
-	const Map& GetMap() const { return map; }
+	Map& GetMap() { return map; }
 
 };

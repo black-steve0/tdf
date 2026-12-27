@@ -81,7 +81,7 @@ int main() {
     context->Update();
 
     BeginDrawing();
-    
+
     if (inGame) {
     	render(game);
     } else {

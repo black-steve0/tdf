@@ -48,33 +48,15 @@ void UpdateGameCamera() {
   camera.position.z = camera.target.z + kCameraDistance * cameraZoom;
 }
 
-Color TileColor(int tile, int x, int z) {
-  if (tile == 0) {
-    return ((x + z) % 2 == 0) ? Color{86, 145, 86, 255}
-                              : Color{78, 134, 78, 255};
-  }
-  return Color{120, 90, 60, 255};
-}
-
-void DrawMap(const Map& map) {
-  for (int x = 0; x < Map::Width; ++x) {
-    for (int z = 0; z < Map::Depth; ++z) {
-      const float px = (x - Map::Width * 0.5f + 0.5f) * Map::TileSize;
-      const float pz = (z - Map::Depth * 0.5f + 0.5f) * Map::TileSize;
-
-      DrawPlane({px, 0.0f, pz}, {Map::TileSize, Map::TileSize},
-                TileColor(map.GetTile(x, z), x, z));
-    }
-  }
-}
-} // namespace
-
-void render(const Game& game) {
+void render(Game& game) {
   ClearBackground(Color{18, 25, 38, 255});
 
   UpdateGameCamera();
 
   BeginMode3D(camera);
-  DrawMap(game.GetMap());
+  
+  game.draw();
+  
   EndMode3D();
+}
 }
