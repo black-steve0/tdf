@@ -4,6 +4,7 @@
 #include "game/entities/projectiles/projectile.h"
 #include "game/entities/friendies/player.h"
 #include <vector>
+#include <RmlUi/Core/Context.h>
 
 struct Game {
 protected:
@@ -18,9 +19,14 @@ protected:
 public:
 	void createGame();
 	void loadGame();
+	void update();
 	Game();
+
+	void handleInput();
+	
 	void draw();
 
 	Map& GetMap() { return map; }
-
+	Player& GetPlayer() { return player; }
+	const Player& GetPlayer() const { return player; }
 };

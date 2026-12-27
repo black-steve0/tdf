@@ -1,117 +1,81 @@
 #include "globals.h"
-#include "rlImGui.h"
-#include <imgui.h>
 #include <raylib.h>
-#include <rlgl.h>
-
-#include <RmlUi/Core.h>
-#include <RmlUi_Renderer_GL3.h>
 
 #include <string>
 
-#include "render/render.cpp"
-#include "render/input.h"
 #include "game.h"
+#include "render/input.h"
+#include "render/render.cpp"
 
 int main() {
-  InitWindow(1280, 720, "tdf");
-  SetTargetFPS(60);
+	InitWindow(1280, 720, "tdf");
+	SetTargetFPS(60);
 
-  Game game;
+	Game game;
+	if (renderInit() != 0)
+		return 1;
 
-  rlImGuiSetup(true);
+	const std::string base = GetApplicationDirectory();
 
-  Rml::String renderer_message;
+	Rml::LoadFontFace(base + "LatoLatin-Regular.ttf");
 
-  if (!RmlGL3::Initialize(&renderer_message))
-    return 1;
+	Rml::Context *context = Rml::CreateContext(
+		"main", 
+		{GetScreenWidth(), GetScreenHeight()}
+		);
 
-  Rml::SystemInterface system_interface;
-  RenderInterface_GL3 render_interface;
+	if (!context)
+		return 1;
 
-  render_interface.SetViewport(GetScreenWidth(), GetScreenHeight());
+	// Initialize menus
+	UI::Initialize(context, base);
 
-  Rml::SetSystemInterface(&system_interface);
-  Rml::SetRenderInterface(&render_interface);
+	UI::ShowMenu(MenuId::Start);
 
-  Rml::Initialise();
+	while (!WindowShouldClose() && !quitRequested) {
+		int mods = 0;
+		
+		if (IsKeyDown(KEY_LEFT_SHIFT) || IsKeyDown(KEY_RIGHT_SHIFT))
+	      mods |= Rml::Input::KM_SHIFT;
+	    if (IsKeyDown(KEY_LEFT_CONTROL) || IsKeyDown(KEY_RIGHT_CONTROL))
+	      mods |= Rml::Input::KM_CTRL;
+	    if (IsKeyDown(KEY_LEFT_ALT) || IsKeyDown(KEY_RIGHT_ALT))
+	      mods |= Rml::Input::KM_ALT;
+		
+	    const Vector2 mouse = GetMousePosition();
+		
+	    context->ProcessMouseMove((int)mouse.x, (int)mouse.y, mods);
+		
+	    if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT))
+	      context->ProcessMouseButtonDown(0, mods);
+	    if (IsMouseButtonReleased(MOUSE_BUTTON_LEFT))
+	      context->ProcessMouseButtonUp(0, mods);
+	    if (IsMouseButtonPressed(MOUSE_BUTTON_RIGHT))
+	      context->ProcessMouseButtonDown(1, mods);
+	    if (IsMouseButtonReleased(MOUSE_BUTTON_RIGHT))
+	      context->ProcessMouseButtonUp(1, mods);
+	    if (const float wheel = GetMouseWheelMove(); wheel != 0.0f)
+	      context->ProcessMouseWheel(-wheel, mods);
 
-  const std::string base = GetApplicationDirectory();
+		UIInput::ProcessKeyboard(context, mods);
+		context->Update();
 
-  Rml::LoadFontFace(base + "LatoLatin-Regular.ttf");
+		BeginDrawing();
 
-  Rml::Context *context =
-      Rml::CreateContext("main", {GetScreenWidth(), GetScreenHeight()});
+		if (inGame) {
+			game.handleInput();
+			game.update();
+			renderGame(game);
+		} else {
+			ClearBackground(RAYWHITE);
+		}
+		
+		render(context);
+	}
 
-  if (!context)
-    return 1;
+	renderEnd();
 
-  // Initialize menus
-  UI::Initialize(context, base);
+	// Unload menus before destroying RmlUi
 
-  UI::ShowMenu(MenuId::Start);
-
-  while (!WindowShouldClose() && !quitRequested) {
-    int mods = 0;
-
-    if (IsKeyDown(KEY_LEFT_SHIFT) || IsKeyDown(KEY_RIGHT_SHIFT))
-      mods |= Rml::Input::KM_SHIFT;
-    if (IsKeyDown(KEY_LEFT_CONTROL) || IsKeyDown(KEY_RIGHT_CONTROL))
-      mods |= Rml::Input::KM_CTRL;
-    if (IsKeyDown(KEY_LEFT_ALT) || IsKeyDown(KEY_RIGHT_ALT))
-      mods |= Rml::Input::KM_ALT;
-
-    const Vector2 mouse = GetMousePosition();
-
-    context->ProcessMouseMove((int)mouse.x, (int)mouse.y, mods);
-
-    if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT))
-      context->ProcessMouseButtonDown(0, mods);
-    if (IsMouseButtonReleased(MOUSE_BUTTON_LEFT))
-      context->ProcessMouseButtonUp(0, mods);
-    if (IsMouseButtonPressed(MOUSE_BUTTON_RIGHT))
-      context->ProcessMouseButtonDown(1, mods);
-    if (IsMouseButtonReleased(MOUSE_BUTTON_RIGHT))
-      context->ProcessMouseButtonUp(1, mods);
-    if (const float wheel = GetMouseWheelMove(); wheel != 0.0f)
-      context->ProcessMouseWheel(-wheel, mods);
-
-    UIInput::ProcessKeyboard(context, mods);
-
-    context->Update();
-
-    BeginDrawing();
-
-    if (inGame) {
-    	render(game);
-    } else {
-    	ClearBackground(RAYWHITE);
-    }
-
-    rlDrawRenderBatchActive();
-
-    render_interface.BeginFrame();
-    context->Render();
-    render_interface.EndFrame();
-
-
-    rlImGuiBegin();
-    // ImGui::ShowDemoWindow();
-    rlImGuiEnd();
-
-    EndDrawing();
-  }
-
-  // Unload menus before destroying RmlUi
-  UI::Shutdown();
-
-  Rml::RemoveContext("main");
-  Rml::Shutdown();
-
-  RmlGL3::Shutdown();
-
-  rlImGuiShutdown();
-  CloseWindow();
-
-  return 0;
+	return 0;
 }
