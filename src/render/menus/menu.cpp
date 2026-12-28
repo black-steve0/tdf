@@ -6,6 +6,7 @@
 namespace {
   std::unordered_map<MenuId, Menu*> menus;
   std::unordered_map<MenuId, MenuId> returnTargets;
+  MenuId currentMenu = MenuId::Start;
   std::vector<std::function<void(const std::string&)>>& initializers() {
     static std::vector<std::function<void(const std::string&)>> value;
     return value;
@@ -86,6 +87,15 @@ void Menu::RegisterCallback(const std::string &selector, Callback callback) {
     Attach(selector, callback);
 }
 
+void Menu::SetBackCallback(Callback callback) {
+  backCallback = std::move(callback);
+}
+
+void Menu::TriggerBack() {
+  if (backCallback)
+    backCallback("");
+}
+
 void Menu::Attach(const std::string &selector, const Callback &callback) {
   if (auto *element = document->GetElementById(selector)) {
     element->AddEventListener("click", this);
@@ -124,6 +134,7 @@ void UI::RegisterInitializer(std::function<void(const std::string&)> initializer
 
 void UI::ShowMenu(MenuId id, MenuId returnTo) {
   returnTargets[id] = returnTo;
+  currentMenu = id;
 
   for (auto &[otherId, menu] : menus) {
     if (otherId != id)
@@ -132,6 +143,11 @@ void UI::ShowMenu(MenuId id, MenuId returnTo) {
 
   if (auto it = menus.find(id); it != menus.end())
     it->second->Show();
+}
+
+void UI::PressBack() {
+  if (auto it = menus.find(currentMenu); it != menus.end())
+    it->second->TriggerBack();
 }
 
 void UI::HideMenu(MenuId id) {

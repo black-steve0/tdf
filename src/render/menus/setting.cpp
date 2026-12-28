@@ -38,6 +38,7 @@ namespace SettingsMenu {
 
         menu.RegisterCallback("open", Open);
         menu.RegisterCallback("back", Back);
+        menu.SetBackCallback(Back);
 
         UI::AddMenu(MenuId::Settings, &menu);
     }

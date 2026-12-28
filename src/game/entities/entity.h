@@ -1,25 +1,31 @@
 #pragma once
 
 #include "RmlUi/Core/Vector3.h"
+#include "../world/map.h"
 
 struct Entity {
-protected:	
+protected:
 	Rml::Vector3<float> position;
+	Rml::Vector3<float> size = {1.0f, 1.0f, 1.0f};
 	Rml::Vector3<float> movementBuffer;
 	Rml::Vector3<float> direction = {0, 0, -1};
-	float speed = 0.25f;
+	float speed = 3.f;
 
-public:	
+	float velocityY = 0.0f;
+	float coyoteTimer = 0.0f;
+
+	float shadowHealth = 100.0f;
+
+protected:
+	bool collidesWithWorld(const Map& map) const;
+	void moveWithCollisions(float& dx, float& dy, float& dz, const Map& map);
+
+public:
 	const Rml::Vector3<float>& getPosition() const { return position; }
 
-	void update();
-	
+	void update(double deltaTime, const Map& map);
+
 	void Move(Rml::Vector3<float> direction);
-	void MoveForward();
-	void MoveBackward();
-	void MoveLeft();
-	void MoveRight();
-	void Jump();
 
 	Rml::Vector3<float> getDirection() const { return direction; }
 	void setDirection(const Rml::Vector3<float>& newDirection) { direction = newDirection; }

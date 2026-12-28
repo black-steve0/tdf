@@ -1,24 +1,45 @@
 #pragma once
 
+#include <raylib.h>
 #include <vector>
 
 struct Map {
 public:
+	enum Type {
+		AIR,
+		GRASS,
+		GLASS,
+		COUNT,
+	};
 
 	Map();
 
-	int getTile(int x, int z, int y = 0) const;
-	void setTile(int x, int z, int value, int y = 0);
+	int getTile(int x, int y, int z) const;
+	void setTile(int x, int y, int z, int value);
 	void newMap(int seed = -1);
+
+	static int getWidth() { return Width; }
+	static int getLength() { return Length; }
+	static int getHeight() { return Height; }
+	static float getTileSize() { return TileSize; }
+
+	bool isSolid(int x, int y, int z) const;
+	bool intersectsSolid(float minX, float minY, float minZ,
+	                     float maxX, float maxY, float maxZ) const;
+	bool destroyBlock(const Ray& ray);
+	bool placeGlass(const Ray& ray);
 
 	void draw();
 
 protected:
 	static constexpr int Width = 25;
-	static constexpr int Depth = 25;
-	static constexpr int Layers = 1;
+	static constexpr int Length = 25;
+	static constexpr int Height = 5;
 	static constexpr float TileSize = 4.0f;
-	// [x][z][y]
+	// [x][y][z]
 	int seed;
 	std::vector<std::vector<std::vector<int>>> map;
+
+	bool raycast(const Ray& ray, int& hitX, int& hitY, int& hitZ,
+	             Vector3& hitNormal) const;
 };

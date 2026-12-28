@@ -38,6 +38,7 @@ namespace CreationMenu {
 
         menu.RegisterCallback("btn-back", Back);
         menu.RegisterCallback("btn-start", Create);
+        menu.SetBackCallback(Back);
 
         UI::AddMenu(MenuId::Create, &menu);
     }

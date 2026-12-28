@@ -10,6 +10,7 @@
 int main() {
 	InitWindow(1280, 720, "tdf");
 	SetTargetFPS(60);
+	SetExitKey(KEY_NULL);
 
 	Game game;
 	if (renderInit() != 0)
@@ -33,6 +34,7 @@ int main() {
 	UI::ShowMenu(MenuId::Start);
 
 	while (!WindowShouldClose() && !quitRequested) {
+		const bool wasInGame = inGame;
 		int mods = 0;
 		
 		if (IsKeyDown(KEY_LEFT_SHIFT) || IsKeyDown(KEY_RIGHT_SHIFT))
@@ -58,14 +60,19 @@ int main() {
 	      context->ProcessMouseWheel(-wheel, mods);
 
 		UIInput::ProcessKeyboard(context, mods);
+		if (IsKeyPressed(KEY_ESCAPE))
+			UI::PressBack();
 		context->Update();
 
 		BeginDrawing();
 
 		if (inGame) {
-			game.handleInput();
-			game.update();
-			renderGame(game);
+			if (running) {
+				game.handleInput();
+				game.update();
+			}
+			renderGame(game, context, wasInGame);
+			DrawCircleV({1280/2, 720/2}, 2, RAYWHITE);
 		} else {
 			ClearBackground(RAYWHITE);
 		}

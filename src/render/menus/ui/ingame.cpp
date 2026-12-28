@@ -44,6 +44,13 @@ namespace InGameMenu {
             running = true;
             menu.RemoveClass("pause-menu", "open");
         }
+
+        void TogglePause(const std::string&) {
+            if (running)
+                Pause("");
+            else
+                Resume("");
+        }
     }
 
     void Initialize(const std::string& base)
@@ -56,6 +63,7 @@ namespace InGameMenu {
         menu.RegisterCallback("btn-resume", Resume);
         menu.RegisterCallback("btn-settings", Settings);
         menu.RegisterCallback("btn-menu", QuitSave);
+        menu.SetBackCallback(TogglePause);
 
         UI::AddMenu(MenuId::InGame, &menu);
     }

@@ -10,8 +10,6 @@
 
 struct Player : LivingEntity {
 protected:
-	Rml::Vector3<float> size = {3.f, 3.f, 3.f};
-
 	float GetYaw() const {
 	    const float length = std::sqrt(direction.x * direction.x +
 	                                  direction.z * direction.z);
@@ -24,8 +22,9 @@ protected:
 	}
 public:
 	Player();
-
+	
 	const Rml::Vector3<float>& getSize() const { return size; }
+	Vector3 getWorldPosition() const;  // centre of the player's cube
 
 	void draw();
 };

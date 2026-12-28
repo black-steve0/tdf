@@ -16,20 +16,20 @@ void Game::createGame() {
 }
 
 void Game::handleInput() {
-	if (IsKeyDown(KEY_W) || IsKeyDown(KEY_UP))
-	    player.MoveForward();
-	if (IsKeyDown(KEY_S) || IsKeyDown(KEY_DOWN))
-	    player.MoveBackward();
-	if (IsKeyDown(KEY_A) || IsKeyDown(KEY_LEFT))
-	    player.MoveLeft();
-	if (IsKeyDown(KEY_D) || IsKeyDown(KEY_RIGHT))
-	    player.MoveRight();
-	if (IsKeyDown(KEY_SPACE))
-	    player.Jump();
+	const bool sprinting = IsKeyDown(KEY_LEFT_SHIFT) && IsKeyDown(KEY_W);
+	const float m = sprinting ? 1.6f : 1.0f;
+	
+	if (IsKeyDown(KEY_W)) player.MoveForward(m, map);
+	if (IsKeyDown(KEY_S)) player.MoveBackward(1.0f, map);
+	if (IsKeyDown(KEY_A)) player.MoveLeft(m, map);
+	if (IsKeyDown(KEY_D)) player.MoveRight(m, map);
+	
+	if (IsKeyDown(KEY_SPACE)) player.Jump();
+	if (IsKeyReleased(KEY_SPACE)) player.StopJump();
 }
 
 void Game::update() {
-	player.update();
+	player.update(GetFrameTime(), map);
 	// for (auto& entity : entities) {
 	// 	entity.update();
 	// }

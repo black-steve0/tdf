@@ -23,6 +23,7 @@ constexpr float kFrontOffset = 0.1f;
 constexpr float kFirstPersonLookDistance = 10.0f;
 constexpr float kMouseSensitivity = 0.003f;
 constexpr float kMaxPitch = 1.4f;
+constexpr float kThirdPersonFov = 45.0f;
 std::unique_ptr<RenderInterface_GL3> render_interface;
 std::unique_ptr<Rml::SystemInterface> system_interface;
 
@@ -38,6 +39,8 @@ float cameraZoom = 1.0f;
 bool firstPerson = false;
 float yaw = 0.0f;
 float pitch = 0.0f;
+float orbitYaw = 0.0f;
+float orbitPitch = atan2f(kCameraHeight, kCameraDistance);
 
 void UpdateGameCamera(Game& game) {
   auto& player = game.GetPlayer();
@@ -53,22 +56,29 @@ void UpdateGameCamera(Game& game) {
     }
   }
 
-  const bool mouseLook = firstPerson && running;
-  if (mouseLook && !IsCursorHidden())
+  const bool firstPersonLook = firstPerson && running;
+  const bool orbitLook =
+      !firstPerson && running && IsMouseButtonDown(MOUSE_BUTTON_RIGHT);
+  const bool captureMouse = firstPersonLook || orbitLook;
+  if (captureMouse && !IsCursorHidden())
     DisableCursor();
-  else if (!mouseLook && IsCursorHidden())
+  else if (!captureMouse && IsCursorHidden())
     EnableCursor();
 
-  if (mouseLook) {
+  if (firstPersonLook) {
     const Vector2 delta = GetMouseDelta();
     yaw += delta.x * kMouseSensitivity;
     pitch = std::clamp(pitch - delta.y * kMouseSensitivity, -kMaxPitch,
                        kMaxPitch);
     player.setDirection({std::sin(yaw), 0.0f, -std::cos(yaw)});
+  } else if (orbitLook) {
+    const Vector2 delta = GetMouseDelta();
+    orbitYaw -= delta.x * kMouseSensitivity;
+    orbitPitch += delta.y * kMouseSensitivity;
   }
 
-  const Rml::Vector3<float> target = {playerPosition.x, playerPosition.y, playerPosition.z};
-
+const Vector3 target = player.getWorldPosition();
+  
   if (firstPerson) {
     const Rml::Vector3<float> rawDirection = player.getDirection();
     float dx = rawDirection.x;
@@ -84,7 +94,7 @@ void UpdateGameCamera(Game& game) {
 
     // Put the eye in front of the player's cube so we don't see it from inside.
     const float frontDistance = playerSize.x * 0.5f + kFrontOffset;
-    const float eyeHeight = playerSize.y * 0.5f + kEyeOffset;
+    const float eyeHeight = playerSize.y * 0.25f + kEyeOffset;
 
     camera.position = {target.x + dx * frontDistance,
                        target.y + eyeHeight,
@@ -103,10 +113,17 @@ void UpdateGameCamera(Game& game) {
       cameraZoom = std::clamp(cameraZoom - wheel * 0.1f, 0.5f, 2.0f);
   }
 
+  const float radius =
+      std::sqrt(kCameraHeight * kCameraHeight + kCameraDistance * kCameraDistance) *
+      cameraZoom;
+  const float horizontal = radius * std::cos(orbitPitch);
+  const float vertical = radius * std::sin(orbitPitch);
+
   camera.target = {target.x, target.y, target.z};
-  camera.position.x = target.x;
-  camera.position.y = target.y + kCameraHeight * cameraZoom;
-  camera.position.z = target.z + kCameraDistance * cameraZoom;
+  camera.position = {target.x + std::sin(orbitYaw) * horizontal,
+                     target.y + vertical,
+                     target.z + std::cos(orbitYaw) * horizontal};
+  camera.fovy = kThirdPersonFov;
 }
 
 int renderInit() {
@@ -149,15 +166,42 @@ void renderEnd() {
 	CloseWindow();
 }
 
-void renderGame(Game& game) {
+Ray GetInteractionRay(const Vector2& mousePosition) {
+  if (firstPerson) {
+    Vector3 direction = {camera.target.x - camera.position.x,
+                         camera.target.y - camera.position.y,
+                         camera.target.z - camera.position.z};
+    const float length = std::sqrt(direction.x * direction.x +
+                                   direction.y * direction.y +
+                                   direction.z * direction.z);
+    if (length > 0.0001f)
+      direction = {direction.x / length, direction.y / length,
+                   direction.z / length};
+    return {camera.position, direction};
+  }
+
+  return GetScreenToWorldRay(mousePosition, camera);
+}
+
+void renderGame(Game& game, Rml::Context* context, bool allowInteraction) {
   ClearBackground(Color{18, 25, 38, 255});
 
+  const Vector2 mousePosition = GetMousePosition();
   UpdateGameCamera(game);
 
+  const bool hoveringUi = context->GetHoverElement() != nullptr;
+  if (running && allowInteraction && !hoveringUi) {
+    const Ray ray = GetInteractionRay(mousePosition);
+    if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT))
+      game.GetMap().destroyBlock(ray);
+    if (IsMouseButtonPressed(MOUSE_BUTTON_RIGHT))
+      game.GetMap().placeGlass(ray);
+  }
+
   BeginMode3D(camera);
-  
+
   game.draw();
-  
+
   EndMode3D();
 }
 }

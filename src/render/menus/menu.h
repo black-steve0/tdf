@@ -33,6 +33,8 @@ public:
     void RemoveClassFromAll(const std::string& targetClass, const std::string& classToRemove);
 
     void RegisterCallback(const std::string& selector, Callback callback);
+    void SetBackCallback(Callback callback);
+    void TriggerBack();
     void ProcessEvent(Rml::Event& event) override;
 
 private:
@@ -46,6 +48,7 @@ private:
     Rml::ElementDocument* document = nullptr;
     std::vector<Registration> registrations;
     std::unordered_map<Rml::Element*, Callback> callbacks;
+    Callback backCallback;
 };
 
 namespace UI {
@@ -53,6 +56,7 @@ namespace UI {
     void ShowMenu(MenuId id, MenuId returnTo = MenuId::Start);
     void HideMenu(MenuId id);
     void Back(MenuId from);
+    void PressBack();
     void RegisterInitializer(std::function<void(const std::string& base)> initializer);
     void Initialize(Rml::Context* context, const std::string& base);
     void Shutdown();
