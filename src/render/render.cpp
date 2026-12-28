@@ -207,8 +207,36 @@ void renderGame(Game& game, Rml::Context* context, bool allowInteraction) {
 }
 
 void render(Rml::Context* context) {
-  
+	if (IsWindowResized()) {
+		Window::windowWidth = GetScreenWidth();
+		Window::windowHeight = GetScreenHeight();
 
+		Window::fullscreen = IsWindowFullscreen();
+		Window::resized = false;
+
+		context->SetDimensions({Window::windowWidth, Window::windowHeight});
+		render_interface->SetViewport(Window::windowWidth, Window::windowHeight);
+
+		rlViewport(0, 0, Window::windowWidth, Window::windowHeight);
+	}
+
+	if (Window::resized) {
+	  	const int width = GetScreenWidth();
+		const int height = GetScreenHeight();
+		
+	    context->SetDimensions({width, height});
+	    render_interface->SetViewport(width, height);
+		
+	    rlViewport(0, 0, width, height);
+		
+	    Window::resized = false;
+	}
+
+	if (Window::refreshRateChanged) {
+		SetTargetFPS(Window::refreshRate);
+		Window::refreshRateChanged = false;
+	}
+	
 	rlDrawRenderBatchActive();
 
 	render_interface->BeginFrame();

@@ -27,6 +27,7 @@
     <div class="pause-menu hidden" id="pause-menu">
         <div class="pause-title">PAUSED</div>
         <div class="button play" id="btn-resume">RESUME</div>
+        <div class="button" id="btn-world-settings">WORLD SETTINGS</div>
         <div class="button" id="btn-settings">SETTINGS</div>
         <div class="button quit" id="btn-menu">MAIN MENU</div>
     </div>

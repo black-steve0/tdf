@@ -8,8 +8,8 @@
 #include "render/render.cpp"
 
 int main() {
-	InitWindow(1280, 720, "tdf");
-	SetTargetFPS(60);
+	InitWindow(Window::windowWidth, Window::windowHeight, "tdf");
+	SetTargetFPS(Window::refreshRate);
 	SetExitKey(KEY_NULL);
 
 	Game game;
@@ -62,6 +62,8 @@ int main() {
 		UIInput::ProcessKeyboard(context, mods);
 		if (IsKeyPressed(KEY_ESCAPE))
 			UI::PressBack();
+		if (IsKeyPressed(KEY_F11))
+			ToggleFullscreen();
 		context->Update();
 
 		BeginDrawing();
@@ -72,7 +74,7 @@ int main() {
 				game.update();
 			}
 			renderGame(game, context, wasInGame);
-			DrawCircleV({1280/2, 720/2}, 2, RAYWHITE);
+			DrawCircleV({(float)Window::windowWidth/2, (float)Window::windowHeight/2}, 2, RAYWHITE);
 		} else {
 			ClearBackground(RAYWHITE);
 		}

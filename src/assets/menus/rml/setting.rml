@@ -36,15 +36,17 @@
                     <div class="panel-title">GENERAL</div>
                     <div class="row">
                         <span class="name">Language</span>
-                        <span class="value">English</span>
+                        <select class="control" id="language">
+                            <option value="en" selected>English</option>
+                        </select>
                     </div>
                     <div class="row">
                         <span class="name">Show hints</span>
-                        <span class="value">On</span>
+                        <input type="checkbox" class="toggle" id="show-hints" checked/>
                     </div>
                     <div class="row">
                         <span class="name">Autosave</span>
-                        <span class="value">On</span>
+                        <input type="checkbox" class="toggle" id="autosave" checked/>
                     </div>
                 </div>
 
@@ -52,19 +54,35 @@
                     <div class="panel-title">VIDEO</div>
                     <div class="row">
                         <span class="name">Resolution</span>
-                        <span class="value">1920 x 1080</span>
+                        <select class="control" id="resolution">
+                            <option value="1920x1080">1920 x 1080</option>
+                            <option value="1280x720" selected>1280 x 720</option>
+                            <option value="854x480">854 x 480</option>
+                        </select>
                     </div>
                     <div class="row">
                         <span class="name">Display mode</span>
-                        <span class="value">Fullscreen</span>
+                        <select class="control" id="display-mode">
+                            <option value="fullscreen">Fullscreen</option>
+                            <option value="windowed" selected>Windowed</option>
+                        </select>
                     </div>
                     <div class="row">
                         <span class="name">VSync</span>
-                        <span class="value">On</span>
+                        <input type="checkbox" class="toggle" id="vsync" checked/>
                     </div>
                     <div class="row">
                         <span class="name">Frame rate limit</span>
-                        <span class="value">144</span>
+                        <select class="control" id="fps-limit">
+	                        <option value="1">1</option>
+							<option value="30">30</option>
+                            <option value="60" selected>60</option>
+                            <option value="120">120</option>
+                            <option value="144">144</option>
+                            <option value="240">240</option>
+                            <option value="360">360</option>
+                            <option value="0">Unlimited</option>
+                        </select>
                     </div>
                 </div>
 
@@ -72,15 +90,24 @@
                     <div class="panel-title">AUDIO</div>
                     <div class="row">
                         <span class="name">Master volume</span>
-                        <span class="value">100%</span>
+                        <div class="slider-group">
+                            <input type="range" id="master-volume" min="0" max="100" step="5" value="100"/>
+                            <span class="readout" id="master-volume-readout">100%</span>
+                        </div>
                     </div>
                     <div class="row">
                         <span class="name">Music volume</span>
-                        <span class="value">70%</span>
+                        <div class="slider-group">
+                            <input type="range" id="music-volume" min="0" max="100" step="5" value="70"/>
+                            <span class="readout" id="music-volume-readout">70%</span>
+                        </div>
                     </div>
                     <div class="row">
                         <span class="name">Effects volume</span>
-                        <span class="value">80%</span>
+                        <div class="slider-group">
+                            <input type="range" id="effects-volume" min="0" max="100" step="5" value="80"/>
+                            <span class="readout" id="effects-volume-readout">80%</span>
+                        </div>
                     </div>
                 </div>
 
@@ -88,23 +115,23 @@
                     <div class="panel-title">KEYBINDS</div>
                     <div class="row">
                         <span class="name">Move up</span>
-                        <span class="key">W</span>
+                        <button class="key" id="key-up" value="up">W</button>
                     </div>
                     <div class="row">
                         <span class="name">Move left</span>
-                        <span class="key">A</span>
+                        <button class="key" id="key-left" value="left">A</button>
                     </div>
                     <div class="row">
                         <span class="name">Move down</span>
-                        <span class="key">S</span>
+                        <button class="key" id="key-down" value="down">S</button>
                     </div>
                     <div class="row">
                         <span class="name">Move right</span>
-                        <span class="key">D</span>
+                        <button class="key" id="key-right" value="right">D</button>
                     </div>
                     <div class="row">
                         <span class="name">Pause</span>
-                        <span class="key">ESC</span>
+                        <button class="key" id="key-pause" value="pause">ESC</button>
                     </div>
                 </div>
 

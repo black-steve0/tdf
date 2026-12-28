@@ -11,6 +11,19 @@ namespace {
     static std::vector<std::function<void(const std::string&)>> value;
     return value;
   }
+
+  const char* EventFor(Rml::Element* element) {
+    const Rml::String& tag = element->GetTagName();
+    if (tag == "select")
+      return "change";
+
+    if (tag == "input") {
+      const auto type = element->GetAttribute("type", Rml::String("text"));
+      if (type != "button" && type != "submit")
+        return "change";
+    }
+    return "click";
+  }
 }
 
 bool Menu::Load(Rml::Context *context) {
@@ -97,9 +110,13 @@ void Menu::TriggerBack() {
 }
 
 void Menu::Attach(const std::string &selector, const Callback &callback) {
-  if (auto *element = document->GetElementById(selector)) {
-    element->AddEventListener("click", this);
+  auto bind = [&](Rml::Element *element) {
+    element->AddEventListener(EventFor(element), this);
     callbacks[element] = callback;
+  };
+
+  if (auto *element = document->GetElementById(selector)) {
+    bind(element);
     return;
   }
 
@@ -108,21 +125,22 @@ void Menu::Attach(const std::string &selector, const Callback &callback) {
   if (elements.empty())
     document->QuerySelectorAll(elements, "." + selector);
 
-  for (auto *element : elements) {
-    element->AddEventListener("click", this);
-    callbacks[element] = callback;
-  }
+  for (auto *element : elements)
+    bind(element);
 }
 
 void Menu::ProcessEvent(Rml::Event &event) {
-  if (event.GetType() != "click")
+  // the element we attached to, even if a child of it was clicked
+  auto *element = event.GetCurrentElement();
+  auto it = callbacks.find(element);
+
+  if (it == callbacks.end() || !it->second)
     return;
 
-  auto *target = event.GetTargetElement();
-  auto it = callbacks.find(target);
-
-  if (it != callbacks.end() && it->second)
-    it->second(target->GetAttribute("value", Rml::String()));
+  if (event.GetType() == "change")
+    it->second(event.GetParameter("value", Rml::String()));
+  else
+    it->second(element->GetAttribute("value", Rml::String()));
 }
 
 

@@ -118,7 +118,8 @@
     flex-direction: row;
     justify-content: space-between;
     align-items: center;
-    padding: 10dp 0dp;
+    min-height: 44dp;
+    padding: 6dp 0dp;
     border-bottom: 1dp #22335a;
 }
 
@@ -126,17 +127,185 @@
     color: #cdd9f0;
 }
 
-.row .value {
+/* ---------- Drop-downs ---------- */
+
+select.control {
+    display: block;
+    width: 240dp;
+    height: 36dp;
+    background-color: #16223d;
+    border: 2dp #2f4577;
+    border-radius: 4dp;
+    color: #ffffff;
+    cursor: pointer;
+    tab-index: auto;
+}
+
+select.control:hover,
+select.control:focus,
+select.control:checked {
+    border-color: #6f93e6;
+}
+
+select.control selectvalue {
+    width: auto;
+    height: 36dp;
+    line-height: 36dp;
+    padding: 0dp 12dp;
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+/* Triangle drawn with borders, so no image is needed */
+select.control selectarrow {
+    width: 0dp;
+    height: 0dp;
+    margin: 15dp 12dp 0dp 0dp;
+    border-width: 7dp 6dp 0dp 6dp;
+    border-color: #8da2c8 transparent transparent transparent;
+}
+
+select.control:hover selectarrow,
+select.control:checked selectarrow {
+    border-top-color: #ffffff;
+}
+
+/* The list that opens */
+select.control selectbox {
+    margin-top: 4dp;
+    padding: 4dp 0dp;
+    max-height: 220dp;
+    overflow-y: auto;
+    background-color: #0e1830;
+    border: 2dp #6f93e6;
+    border-radius: 4dp;
+}
+
+select.control selectbox option {
+    display: block;
+    width: auto;
+    padding: 8dp 12dp;
+    color: #cdd9f0;
+    cursor: pointer;
+}
+
+select.control selectbox option:hover {
+    background-color: #24396a;
+    color: #ffffff;
+}
+
+select.control selectbox option:checked {
+    background-color: #2f4577;
+    color: #ffffff;
+}
+
+/* ---------- On/off switches ---------- */
+
+/* The background is the knob; the one thick border is the empty track */
+input.toggle {
+    display: block;
+    width: 22dp;
+    height: 22dp;
+    border-width: 3dp 31dp 3dp 3dp;
+    border-color: #2f4577;
+    border-radius: 4dp;
+    background-color: #8da2c8;
+    cursor: pointer;
+    tab-index: auto;
+}
+
+input.toggle:checked {
+    border-width: 3dp 3dp 3dp 31dp;
+    border-color: #4a6fc4;
+    background-color: #ffffff;
+}
+
+input.toggle:hover,
+input.toggle:focus {
+    border-color: #3f5a99;
+}
+
+input.toggle:checked:hover,
+input.toggle:checked:focus {
+    border-color: #6f93e6;
+}
+
+/* ---------- Volume sliders ---------- */
+
+.slider-group {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+}
+
+input.range {
+    display: block;
+    width: 200dp;
+    height: 22dp;
+    cursor: pointer;
+    tab-index: auto;
+}
+
+input.range slidertrack {
+    height: 6dp;
+    margin-top: 8dp;
+    background-color: #2f4577;
+    border-radius: 3dp;
+}
+
+input.range sliderprogress {
+    height: 6dp;
+    background-color: #6f93e6;
+    border-radius: 3dp;
+}
+
+input.range sliderbar {
+    width: 14dp;
+    height: 22dp;
+    background-color: #cdd9f0;
+    border-radius: 4dp;
+}
+
+input.range sliderbar:hover,
+input.range sliderbar:active {
+    background-color: #ffffff;
+}
+
+input.range sliderarrowdec,
+input.range sliderarrowinc {
+    width: 0dp;
+    height: 0dp;
+}
+
+.readout {
+    width: 56dp;
+    text-align: right;
     color: #7f93b8;
 }
 
-/* Keycap look for the keybinds panel */
-.row .key {
-    padding: 4dp 14dp;
+/* ---------- Keybind buttons ---------- */
+
+button.key {
+    display: block;
+    width: 72dp;
+    padding: 5dp 0dp;
+    text-align: center;
     font-size: 15dp;
     font-weight: bold;
     color: #ffffff;
     background-color: #16223d;
     border: 2dp #6f93e6;
     border-radius: 4dp;
+    cursor: pointer;
+    tab-index: auto;
+}
+
+button.key:hover,
+button.key:focus {
+    background-color: #24396a;
+    border-color: #ffcf6e;
+}
+
+button.key:active {
+    background-color: #0e1830;
 }
