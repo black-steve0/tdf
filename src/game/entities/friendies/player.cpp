@@ -5,7 +5,7 @@
 
 Player::Player() {
 	size = {0.8f, 1.8f, 0.8f};
-	position = {0, 0, 0};
+	position = {0, 3, 0};
 }
 
 void Player::draw() {

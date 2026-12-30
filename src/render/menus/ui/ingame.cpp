@@ -65,6 +65,9 @@ namespace InGameMenu {
         menu.RegisterCallback("btn-settings", Settings);
         menu.RegisterCallback("btn-menu", QuitSave);
         menu.SetBackCallback(TogglePause);
+        menu.SetShowCallback([] {
+            menu.SetClass("pause-menu", "open", !running);
+        });
 
         UI::AddMenu(MenuId::InGame, &menu);
     }

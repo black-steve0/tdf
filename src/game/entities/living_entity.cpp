@@ -28,11 +28,6 @@ void LivingEntity::Jump() {
 	jumpBuffer = kJumpBufferTime;
 }
 
-void LivingEntity::StopJump() {
-	if (velocityY > 0.0f)
-		velocityY *= 0.5f;  // releasing early gives a shorter hop
-}
-
 bool LivingEntity::isAirborne(const Map& map) const {
 	constexpr float eps = 0.001f;
 	const float halfX = size.x * 0.5f - eps;
@@ -60,7 +55,7 @@ float LivingEntity::airControl(float multiplier, const Map& map) {
 }
 
 void LivingEntity::update(double deltaTime, const Map& map) {
-	const float dt = std::min((float)deltaTime, 0.05f);
+	const float dt = std::min((float)deltaTime, 0.06f);
 
 	const float length = std::hypot(movementBuffer.x, movementBuffer.z);
 	const float maxSpeed = speed * frameMultiplier;

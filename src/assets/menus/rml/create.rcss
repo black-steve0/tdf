@@ -32,6 +32,35 @@ input.text {
 
 input.text:focus { border-color: #6f93e6; }
 
+#save-name.invalid { border-color: #ff5a4d; }
+
+.name-field { 
+	position: relative; 
+}
+
+#name-required-warning {
+    /*position: absolute;*/
+    /*left: 100%;
+    top: 50%;
+    margin-left: 12dp;*/
+    /*transform: translateY(-50%);*/
+    white-space: nowrap;
+    font-size: 14dp;
+    color: #ff9990;
+    pointer-events: none;
+    visibility: hidden;
+}
+
+#name-required-warning.visible { visibility: visible; }
+
+#create-error {
+    display: none;
+    margin-top: 12dp;
+    color: #ff9990;
+}
+
+#create-error.visible { display: block; }
+
 .choices {
     display: flex;
     flex-direction: row;

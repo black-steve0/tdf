@@ -24,10 +24,10 @@ constexpr char kMagic[4] = {'T', 'D', 'S', 'G'};
 constexpr int kVersion = 1;
 
 fs::path savePath(const std::string& filename) {
-	fs::path path = saves_dir / filename;
-	if (path.extension() != ".sav")
-		path += ".sav";
-	return path;
+	const fs::path name(filename);
+	if (name.empty() || name != name.filename() || name == "." || name == "..")
+		return {};
+	return saves_dir / (filename.ends_with(".sav") ? filename : filename + ".sav");
 }
 
 template <typename T>
@@ -90,7 +90,7 @@ bool readArchive(const fs::path& path, Game& game) {
 
 bool save(const std::string& filename, const Game& game) {
 	const fs::path path = savePath(filename);
-	if (!writeArchive(path, game))
+	if (path.empty() || !writeArchive(path, game))
 		return false;
 
 	writeArchive(quick_file, game);
@@ -98,7 +98,8 @@ bool save(const std::string& filename, const Game& game) {
 }
 
 bool load(const std::string& filename, Game& game) {
-	if (!readArchive(savePath(filename), game))
+	const fs::path path = savePath(filename);
+	if (path.empty() || !readArchive(path, game))
 		return false;
 
 	writeArchive(quick_file, game);
@@ -122,13 +123,12 @@ bool exists(const std::string& filename) {
 std::vector<std::string> list() {
 	std::vector<std::string> result;
 	std::error_code error;
-	if (!fs::exists(saves_dir, error))
-		return result;
-
-	for (const auto& entry : fs::directory_iterator(saves_dir, error)) {
-		if (!entry.is_regular_file() || entry.path().extension() != ".sav")
-			continue;
-		result.push_back(entry.path().stem().string());
+	for (fs::directory_iterator it(saves_dir, error), end; !error && it != end;
+	     it.increment(error)) {
+		const auto filename = it->path().filename().string();
+		std::error_code entryError;
+		if (filename.ends_with(".sav") && it->is_regular_file(entryError))
+			result.push_back(filename);
 	}
 
 	std::sort(result.begin(), result.end());

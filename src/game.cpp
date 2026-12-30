@@ -1,6 +1,7 @@
 #include "game.h"
 #include "resources/save.h"
 #include <raylib.h>
+#include <utility>
 
 
 Game::Game() : wave(0), ticks(0) {
@@ -14,17 +15,13 @@ Game& GetGame() {
 
 Game& game = GetGame();
 
-void Game::createGame(std::string p_name, std::string seed) {
-	player = Player();
-	map.newMap();
-	wave = 0;
-	ticks = 0;
-	this->name = p_name;
+bool Game::createGame(std::string p_name, std::string seed) {
+	if (saves::exists(p_name))
+		return false;
 
-	saveGame(name);
-	// loadGame("savegame.sav");
-	// saves::loadQuick("save")
-	
+	Game fresh;
+	fresh.name = std::move(p_name);
+	return fresh.saveGame(fresh.name);
 }
 
 bool Game::saveGame(const std::string& filename) {
@@ -32,16 +29,16 @@ bool Game::saveGame(const std::string& filename) {
 }
 
 bool Game::loadGame(const std::string& filename) {
-	return saves::load(filename, *this);
-}
-
-void Game::startGame(std::string name) {
-	loadGame(name);
+	Game loaded;
+	if (!saves::load(filename, loaded))
+		return false;
+	loaded.activeSave = filename;
+	*this = std::move(loaded);
+	return true;
 }
 
 void Game::quitGame() {
-	std::printf("name: %s\n", name.c_str());
-	saveGame(name);
+	saveGame(activeSave.empty() ? name : activeSave);
 }
 
 void Game::handleInput() {
@@ -54,7 +51,6 @@ void Game::handleInput() {
 	if (IsKeyDown(KEY_D)) player.MoveRight(m, map);
 	
 	if (IsKeyDown(KEY_SPACE)) player.Jump();
-	if (IsKeyReleased(KEY_SPACE)) player.StopJump();
 }
 
 void Game::update() {

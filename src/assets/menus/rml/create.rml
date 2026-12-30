@@ -11,7 +11,10 @@
 
         <form id="new-save">
             <div class="label">NAME</div>
-            <input type="text" name="name" id="save-name" maxlength="32"/>
+            <div id="name-required-warning"> - Name is required</div>
+            <div class="name-field">
+                <input type="text" name="name" id="save-name" maxlength="32"/>
+            </div>
 
             <!-- Map names are placeholders -->
             <div class="label">MAP</div>
@@ -28,6 +31,8 @@
                 <label class="choice"><input type="radio" name="difficulty" value="hard"/>Hard</label>
             </div>
         </form>
+
+        <div id="create-error">Could not create this save. Try a different name.</div>
 
         <div class="actions">
             <div class="button back" id="btn-back">BACK</div>

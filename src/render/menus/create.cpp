@@ -1,3 +1,4 @@
+#include <cstdio>
 #include <iostream>
 #include <string>
 #include <vector>
@@ -20,19 +21,26 @@ namespace CreationMenu {
             }
         }
 
-        void StartGame() {
-            UI::ShowMenu(MenuId::InGame);
-            inGame = true;
-            running = true;
+        void SetNameWarning(bool visible) {
+            menu.SetClass("name-required-warning", "visible", visible);
+            menu.SetClass("save-name", "invalid", visible);
+        }
+
+        void NameChanged(const std::string& name) {
+            menu.SetClass("create-error", "visible", false);
+            if (!name.empty())
+                SetNameWarning(false);
         }
 
         void Create(const std::string&) {
-	        // Temporary skip
-			std::string name = menu.GetValue("save-name");
-			std::printf("name: %s\n", name.c_str());
-			game.createGame(name);
-			game.startGame(name);
-            StartGame();
+            const std::string name = menu.GetValue("save-name");
+            SetNameWarning(name.empty());
+            menu.SetClass("create-error", "visible", false);
+            if (name.empty())
+                return;
+
+            if (!game.createGame(name) || !UI::LoadGame(name))
+                menu.SetClass("create-error", "visible", true);
         }
     }
 
@@ -42,6 +50,7 @@ namespace CreationMenu {
 
         menu.RegisterCallback("btn-back", Back);
         menu.RegisterCallback("btn-start", Create);
+        menu.RegisterCallback("save-name", NameChanged);
         menu.SetBackCallback(Back);
 
         UI::AddMenu(MenuId::Create, &menu);

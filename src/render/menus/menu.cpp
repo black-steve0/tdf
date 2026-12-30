@@ -1,5 +1,6 @@
 
 #include "menu.h"
+#include "globals.h"
 
 #include <unordered_map>
 #include <RmlUi/Core/Elements/ElementFormControlInput.h>
@@ -28,12 +29,12 @@ namespace {
 }
 
 bool Menu::Load(Rml::Context *context) {
-  document = context->LoadDocument(path);
-
-  if (!document)
+  auto* loaded = context->LoadDocument(path);
+  if (!loaded)
     return false;
 
-  callbacks.clear();
+  Unload();
+  document = loaded;
   for (const auto &registration : registrations)
     Attach(registration.selector, registration.callback);
 
@@ -77,8 +78,20 @@ void Menu::RemoveClassFromAll(const std::string& targetClass, const std::string&
 }
 
 void Menu::Show() {
-  if (document)
-    document->Show();
+  if (!document)
+    return;
+
+  if (hasBeenShown && !document->IsVisible())
+    Load(document->GetContext());
+
+  hasBeenShown = true;
+  if (showCallback)
+    showCallback();
+  document->Show();
+}
+
+void Menu::SetShowCallback(std::function<void()> callback) {
+  showCallback = std::move(callback);
 }
 
 void Menu::Hide() {
@@ -92,6 +105,7 @@ void Menu::Unload() {
     document = nullptr;
   }
   callbacks.clear();
+  hasBeenShown = false;
 }
 
 void Menu::RegisterCallback(const std::string &selector, Callback callback) {
@@ -147,6 +161,16 @@ void Menu::ProcessEvent(Rml::Event &event) {
 
 void UI::AddMenu(MenuId id, Menu *menu) { menus[id] = menu; }
 
+bool UI::LoadGame(const std::string& filename) {
+  if (!game.loadGame(filename))
+    return false;
+
+  inGame = true;
+  running = true;
+  ShowMenu(MenuId::InGame);
+  return true;
+}
+
 void UI::RegisterInitializer(std::function<void(const std::string&)> initializer) {
   initializers().push_back(std::move(initializer));
 }
@@ -196,13 +220,15 @@ void UI::Shutdown() {
 }
 
 std::string Menu::GetValue(const std::string& id) const {
-    if (!document) return {};
-
-    Rml::Element* element = document->GetElementById(id);
+    auto* element = GetElement(id);
     if (!element) return {};
 
     if (auto* input = rmlui_dynamic_cast<Rml::ElementFormControlInput*>(element))
         return input->GetValue();
 
     return element->GetAttribute("value", Rml::String());
+}
+
+Rml::Element* Menu::GetElement(const std::string& id) const {
+    return document ? document->GetElementById(id) : nullptr;
 }

@@ -14,7 +14,7 @@ protected:
 
 	float frameMultiplier = 0.0f;  // fastest multiplier used this frame
 	float takeoffMultiplier = 1.3f;  // locked in while airborne
-	float kJumpHeight = 1.5f;  // tiles
+	float kJumpHeight = 0.1f;  // tiles
 	float kTimeToApex = 0.4f;   // seconds
 	float kGravity = 2.0f * kJumpHeight / (kTimeToApex * kTimeToApex);
 	float kJumpSpeed = 2.0f * kJumpHeight / kTimeToApex;
@@ -35,7 +35,7 @@ public:
 	void MoveRight(float multiplier, const Map& map);
 	void Jump();
 	void StopJump();
-	
+
 	void update(double deltaTime, const Map& map);
 
 	template <class Archive>

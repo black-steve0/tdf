@@ -11,22 +11,10 @@
             <div class="page-title">SELECT SAVE</div>
         </div>
 
-        <!-- Add class "empty" here when there are no saves -->
         <div class="saves" id="saves">
-
-            <!-- Sample entries: replace with your real saves from code -->
-            <div class="save-list" id="save-list">
-                <!--<div class="save">
-                    <div class="save-name">First Stand</div>
-                    <div class="save-info">Normal | Green Valley | Day 12</div>
-                    <div class="save-dates">Created 2026-12-01 | Last played 2026-12-20</div>
-                </div>
-                <div class="save">
-                    <div class="save-name">No Mercy</div>
-                    <div class="save-info">Hard | Frozen Pass | Day 4</div>
-                    <div class="save-dates">Created 2026-12-10 | Last played 2026-12-11</div>
-                </div>-->
-            </div>
+            <div class="save-list" id="save-list"></div>
+            <div class="empty-message">No saved games yet.</div>
+            <div id="load-error">Could not load this save.</div>
 
             <div class="button create" id="btn-create">CREATE NEW SAVE</div>
         </div>

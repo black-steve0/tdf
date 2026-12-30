@@ -32,6 +32,7 @@ public:
     void Unload();
     void Show();
     void Hide();
+    void SetShowCallback(std::function<void()> callback);
 
     void SetClass(const std::string& id, const std::string& className, bool active);
     void AddClass(const std::string& id, const std::string& className);
@@ -44,6 +45,7 @@ public:
     void ProcessEvent(Rml::Event& event) override;
 
     std::string GetValue(const std::string& id) const;
+    Rml::Element* GetElement(const std::string& id) const;
 
 private:
     struct Registration {
@@ -54,12 +56,15 @@ private:
     void Attach(const std::string& selector, const Callback& callback);
 
     Rml::ElementDocument* document = nullptr;
+    bool hasBeenShown = false;
     std::vector<Registration> registrations;
     std::unordered_map<Rml::Element*, Callback> callbacks;
     Callback backCallback;
+    std::function<void()> showCallback;
 };
 
 namespace UI {
+    bool LoadGame(const std::string& filename);
     void AddMenu(MenuId id, Menu* menu);
     void ShowMenu(MenuId id, MenuId returnTo = MenuId::Start);
     void HideMenu(MenuId id);

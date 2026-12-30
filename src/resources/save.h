@@ -15,6 +15,7 @@ bool loadQuick(Game& game);
 bool hasQuick();
 
 bool exists(const std::string& filename);
+// Exact filenames, including the .sav suffix.
 std::vector<std::string> list();
 
 } // namespace saves

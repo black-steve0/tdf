@@ -14,6 +14,7 @@ protected:
 	std::vector<Projectile> projectiles;
 
 	std::string name;
+	std::string activeSave;
 
 	int wave;
 	int ticks;
@@ -21,8 +22,7 @@ protected:
 public:
 	bool saveGame(const std::string& filename = "savegame.sav");
 	bool loadGame(const std::string& filename = "savegame.sav");
-	void createGame(std::string name = "New Game", std::string seed = "-1");
-	void startGame(std::string name);
+	bool createGame(std::string name = "New Game", std::string seed = "-1");
 	void quitGame();
 	void update();
 	Game();
