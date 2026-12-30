@@ -7,6 +7,7 @@
 #include <unordered_map>
 #include <utility>
 #include <vector>
+#include "game.h"
 
 enum class MenuId {
     Start,
@@ -17,10 +18,15 @@ enum class MenuId {
 };
 
 class Menu : public Rml::EventListener {
+protected:
+    Game& game;
+    
 public:
     using Callback = std::function<void(const std::string& value)>;
 
     std::string path;
+
+    Menu() : game(GetGame()) {}
 
     bool Load(Rml::Context* context);
     void Unload();
@@ -36,6 +42,8 @@ public:
     void SetBackCallback(Callback callback);
     void TriggerBack();
     void ProcessEvent(Rml::Event& event) override;
+
+    std::string GetValue(const std::string& id) const;
 
 private:
     struct Registration {

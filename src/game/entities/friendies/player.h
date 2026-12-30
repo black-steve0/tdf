@@ -27,4 +27,9 @@ public:
 	Vector3 getWorldPosition() const;  // centre of the player's cube
 
 	void draw();
+
+	template <class Archive>
+	void serialize(Archive& ar) {
+		ar(cereal::base_class<LivingEntity>(this));
+	}
 };

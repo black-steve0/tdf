@@ -1,18 +1,47 @@
 #include "game.h"
+#include "resources/save.h"
 #include <raylib.h>
 
 
-Game::Game() {
+Game::Game() : wave(0), ticks(0) {
 	
 }
 
-void Game::createGame() {
+Game& GetGame() {
+	static Game instance;
+	return instance;
+}
+
+Game& game = GetGame();
+
+void Game::createGame(std::string p_name, std::string seed) {
 	player = Player();
-
 	map.newMap();
+	wave = 0;
+	ticks = 0;
+	this->name = p_name;
 
+	saveGame(name);
+	// loadGame("savegame.sav");
+	// saves::loadQuick("save")
 	
-	
+}
+
+bool Game::saveGame(const std::string& filename) {
+	return saves::save(filename, *this);
+}
+
+bool Game::loadGame(const std::string& filename) {
+	return saves::load(filename, *this);
+}
+
+void Game::startGame(std::string name) {
+	loadGame(name);
+}
+
+void Game::quitGame() {
+	std::printf("name: %s\n", name.c_str());
+	saveGame(name);
 }
 
 void Game::handleInput() {

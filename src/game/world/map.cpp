@@ -26,7 +26,9 @@ void Map::newMap(int seed) {
 
 	for (int x = 0; x < Width; x++) {
 		for (int z = 0; z < Length; z++) {
-			map[x][0][z] = Type::GRASS;
+			for (int y = 0; y < 3; y++) {
+				map[x][y][z] = Type::GRASS;
+			}
 		}
 	}
 }

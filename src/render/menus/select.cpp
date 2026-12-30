@@ -6,6 +6,7 @@
 #include "globals.h"
 
 namespace SelectionMenu {
+    
     namespace {
         Menu menu;
 

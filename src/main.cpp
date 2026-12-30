@@ -12,7 +12,7 @@ int main() {
 	SetTargetFPS(Window::refreshRate);
 	SetExitKey(KEY_NULL);
 
-	Game game;
+	Game& game = GetGame();
 	if (renderInit() != 0)
 		return 1;
 

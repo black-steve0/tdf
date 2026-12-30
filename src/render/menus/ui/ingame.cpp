@@ -33,6 +33,7 @@ namespace InGameMenu {
             running = false;
             inGame = false;
             menu.RemoveClass("pause-menu", "open");
+            game.quitGame();
             UI::ShowMenu(MenuId::Start);
         }
 
@@ -59,7 +60,7 @@ namespace InGameMenu {
 
         // menu.RegisterCallback("open", Open);
         menu.RegisterCallback("btn-pause", Pause);
-        
+
         menu.RegisterCallback("btn-resume", Resume);
         menu.RegisterCallback("btn-settings", Settings);
         menu.RegisterCallback("btn-menu", QuitSave);

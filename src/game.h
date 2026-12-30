@@ -13,12 +13,17 @@ protected:
 	std::vector<Entity> entities;
 	std::vector<Projectile> projectiles;
 
+	std::string name;
+
 	int wave;
 	int ticks;
 
 public:
-	void createGame();
-	void loadGame();
+	bool saveGame(const std::string& filename = "savegame.sav");
+	bool loadGame(const std::string& filename = "savegame.sav");
+	void createGame(std::string name = "New Game", std::string seed = "-1");
+	void startGame(std::string name);
+	void quitGame();
 	void update();
 	Game();
 
@@ -29,4 +34,12 @@ public:
 	Map& GetMap() { return map; }
 	Player& GetPlayer() { return player; }
 	const Player& GetPlayer() const { return player; }
+
+	template <class Archive>
+	void serialize(Archive& ar) {
+		ar(player, map, entities, projectiles, name, wave, ticks);
+	}
 };
+
+Game& GetGame();
+extern Game& game;

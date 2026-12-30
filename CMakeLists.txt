@@ -60,6 +60,15 @@ FetchContent_Declare(RmlUi
 )
 FetchContent_MakeAvailable(RmlUi)
 
+# cereal (header-only serialization)
+FetchContent_Declare(cereal
+    GIT_REPOSITORY https://github.com/USCiLab/cereal.git
+    GIT_TAG v1.3.2
+    GIT_SHALLOW TRUE
+    SOURCE_SUBDIR no-cmake
+)
+FetchContent_MakeAvailable(cereal)
+
 add_library(rmlui_renderer STATIC
     "${rmlui_SOURCE_DIR}/Backends/RmlUi_Renderer_GL3.cpp"
 )
@@ -83,5 +92,5 @@ list(FILTER SOURCES EXCLUDE REGEX "/render/(render|menus/start)[.]cpp$")
 
 add_executable(tdf ${SOURCES})
 add_dependencies(tdf copy_assets)
-target_include_directories(tdf PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/src")
+target_include_directories(tdf PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/src" "${cereal_SOURCE_DIR}/include")
 target_link_libraries(tdf PRIVATE raylib imgui rmlui_renderer)

@@ -22,7 +22,7 @@ constexpr float kEyeOffset = 0.1f;
 constexpr float kFrontOffset = 0.1f;
 constexpr float kFirstPersonLookDistance = 10.0f;
 constexpr float kMouseSensitivity = 0.003f;
-constexpr float kMaxPitch = 1.4f;
+constexpr float kMaxPitch = 1.55f;
 constexpr float kThirdPersonFov = 45.0f;
 std::unique_ptr<RenderInterface_GL3> render_interface;
 std::unique_ptr<Rml::SystemInterface> system_interface;

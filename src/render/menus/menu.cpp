@@ -2,6 +2,7 @@
 #include "menu.h"
 
 #include <unordered_map>
+#include <RmlUi/Core/Elements/ElementFormControlInput.h>
 
 namespace {
   std::unordered_map<MenuId, Menu*> menus;
@@ -192,4 +193,16 @@ void UI::Initialize(Rml::Context *context, const std::string& base) {
 void UI::Shutdown() {
   for (auto &[id, menu] : menus)
     menu->Unload();
+}
+
+std::string Menu::GetValue(const std::string& id) const {
+    if (!document) return {};
+
+    Rml::Element* element = document->GetElementById(id);
+    if (!element) return {};
+
+    if (auto* input = rmlui_dynamic_cast<Rml::ElementFormControlInput*>(element))
+        return input->GetValue();
+
+    return element->GetAttribute("value", Rml::String());
 }

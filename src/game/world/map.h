@@ -31,13 +31,16 @@ public:
 
 	void draw();
 
+	template <class Archive>
+	void serialize(Archive& ar) { ar(seed, map); }
+
 protected:
 	static constexpr int Width = 25;
 	static constexpr int Length = 25;
-	static constexpr int Height = 5;
+	static constexpr int Height = 10;
 	static constexpr float TileSize = 4.0f;
 	// [x][y][z]
-	int seed;
+	int seed = -1;
 	std::vector<std::vector<std::vector<int>>> map;
 
 	bool raycast(const Ray& ray, int& hitX, int& hitY, int& hitZ,

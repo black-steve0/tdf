@@ -28,6 +28,10 @@ namespace CreationMenu {
 
         void Create(const std::string&) {
 	        // Temporary skip
+			std::string name = menu.GetValue("save-name");
+			std::printf("name: %s\n", name.c_str());
+			game.createGame(name);
+			game.startGame(name);
             StartGame();
         }
     }
