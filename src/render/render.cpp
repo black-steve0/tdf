@@ -221,15 +221,15 @@ void render(Rml::Context* context) {
 	}
 
 	if (Window::resized) {
-			const int width = GetScreenWidth();
+		const int width = GetScreenWidth();
 		const int height = GetScreenHeight();
 
-			context->SetDimensions({width, height});
-			render_interface->SetViewport(width, height);
+		context->SetDimensions({width, height});
+		render_interface->SetViewport(width, height);
 
-			rlViewport(0, 0, width, height);
+		rlViewport(0, 0, width, height);
 
-			Window::resized = false;
+		Window::resized = false;
 	}
 
 	if (Window::refreshRateChanged) {
