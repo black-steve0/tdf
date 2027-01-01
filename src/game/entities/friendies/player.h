@@ -10,6 +10,12 @@
 
 struct Player : LivingEntity {
 protected:
+	Rml::Vector3<float> getCollisionSize() const override {
+		const auto size = getSize();
+		constexpr float inset = 0.02f; // Per horizontal face.
+		return {size.x - 2.0f * inset, size.y, size.z - 2.0f * inset};
+	}
+
 	float GetYaw() const {
 	    const float length = std::sqrt(direction.x * direction.x +
 	                                  direction.z * direction.z);
@@ -23,7 +29,7 @@ protected:
 public:
 	Player();
 	
-	const Rml::Vector3<float>& getSize() const { return size; }
+	Rml::Vector3<float> getSize() const override { return {0.8f, 1.8f, 0.8f}; }
 	Vector3 getWorldPosition() const;  // centre of the player's cube
 
 	void draw();
@@ -31,5 +37,6 @@ public:
 	template <class Archive>
 	void serialize(Archive& ar) {
 		ar(cereal::base_class<LivingEntity>(this));
+		saves::archiveMutableFields(ar, *this);
 	}
 };

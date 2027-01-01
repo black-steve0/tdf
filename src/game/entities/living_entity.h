@@ -6,7 +6,7 @@
 struct LivingEntity : Entity {
 protected:
 	int health = 100;
-	float sprintMultiplier = 2.5;
+	static constexpr float sprintMultiplier = 2.5f;
 
 	float jumpBuffer = 0.0f;
 
@@ -14,17 +14,17 @@ protected:
 
 	float frameMultiplier = 0.0f;  // fastest multiplier used this frame
 	float takeoffMultiplier = 1.3f;  // locked in while airborne
-	float kJumpHeight = 0.1f;  // tiles
-	float kTimeToApex = 0.4f;   // seconds
-	float kGravity = 2.0f * kJumpHeight / (kTimeToApex * kTimeToApex);
-	float kJumpSpeed = 2.0f * kJumpHeight / kTimeToApex;
-	float kFallMultiplier = 1.6f;
-	float kMaxFallSpeed = 20.0f;
-	float kCoyoteTime = 0.1f;
-	float kJumpBufferTime = 0.1f;
+	static constexpr float kJumpHeight = 1.25f;  // tiles
+	static constexpr float kTimeToApex = 0.4f;   // seconds
+	static constexpr float kGravity = 2.0f * kJumpHeight / (kTimeToApex * kTimeToApex);
+	static constexpr float kJumpSpeed = 2.0f * kJumpHeight / kTimeToApex;
+	static constexpr float kFallMultiplier = 1.6f;
+	static constexpr float kMaxFallSpeed = 20.0f;
+	static constexpr float kCoyoteTime = 0.1f;
+	static constexpr float kJumpBufferTime = 0.1f;
 	float momentumX = 0.0f;
 	float momentumZ = 0.0f;
-	float kAirDrag = 0.91f;  // speed kept per 1/20 s; lower = slows faster
+	static constexpr float kAirDrag = 0.91f;  // speed kept per 1/20 s; lower = slows faster
 
 	float airControl(float multiplier, const Map& map);
 public:
@@ -40,10 +40,11 @@ public:
 
 	template <class Archive>
 	void serialize(Archive& ar) {
-		ar(cereal::base_class<Entity>(this),
-		   health, sprintMultiplier, jumpBuffer, frameMultiplier,
-		   takeoffMultiplier, kJumpHeight, kTimeToApex, kGravity, kJumpSpeed,
-		   kFallMultiplier, kMaxFallSpeed, kCoyoteTime, kJumpBufferTime,
-		   momentumX, momentumZ, kAirDrag);
+		ar(cereal::base_class<Entity>(this));
+
+		if (saves::isVersion2Archive(ar))
+			ar(health);
+		else
+			saves::archiveMutableFields(ar, *this);
 	}
 };

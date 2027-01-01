@@ -94,3 +94,7 @@ add_executable(tdf ${SOURCES})
 add_dependencies(tdf copy_assets)
 target_include_directories(tdf PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/src" "${cereal_SOURCE_DIR}/include")
 target_link_libraries(tdf PRIVATE raylib imgui rmlui_renderer)
+
+# Entity save fields are discovered through C++26 reflection.
+target_compile_features(tdf PRIVATE cxx_std_26)
+target_compile_options(tdf PRIVATE -freflection)

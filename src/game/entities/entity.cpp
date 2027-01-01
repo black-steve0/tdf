@@ -12,6 +12,7 @@ void Entity::Move(Rml::Vector3<float> velocity) {
 }
 
 bool Entity::collidesWithWorld(const Map& map) const {
+	const auto size = getCollisionSize();
 	const float halfX = size.x * 0.5f;
 	const float halfZ = size.z * 0.5f;
 
@@ -20,25 +21,36 @@ bool Entity::collidesWithWorld(const Map& map) const {
 		position.x + halfX, position.y + size.y, position.z + halfZ);
 }
 
-void Entity::moveWithCollisions(float& dx, float& dy, float& dz,
-                                const Map& map) {
-	if (dx != 0.0f) {
-		const float oldX = position.x;
-		position.x += dx;
-		if (collidesWithWorld(map)) {
-			position.x = oldX;
-			dx = 0.0f;
-		}
-	}
+void Entity::moveWithCollisions(float& dx, float& dy, float& dz, const Map& map) {
+	const auto size = getCollisionSize();
+	auto moveHorizontal = [&](float& coordinate, float& delta) {
+		if (delta == 0.0f)
+			return;
 
-	if (dz != 0.0f) {
-		const float oldZ = position.z;
-		position.z += dz;
-		if (collidesWithWorld(map)) {
-			position.z = oldZ;
-			dz = 0.0f;
+		const float start = coordinate;
+		coordinate += delta;
+		if (!collidesWithWorld(map))
+			return;
+
+		coordinate = start;
+		if (!collidesWithWorld(map)) {
+			// Find the part of this step that fits before reaching the wall.
+			float clear = 0.0f;
+			float blocked = 1.0f;
+			for (int i = 0; i < 8; ++i) {
+				const float fraction = (clear + blocked) * 0.5f;
+				coordinate = start + delta * fraction;
+				if (collidesWithWorld(map))
+					blocked = fraction;
+				else
+					clear = fraction;
+			}
+			coordinate = start + delta * clear;
 		}
-	}
+		delta = 0.0f;
+	};
+	moveHorizontal(position.x, dx);
+	moveHorizontal(position.z, dz);
 
 	if (dy != 0.0f) {
 		const float oldY = position.y;

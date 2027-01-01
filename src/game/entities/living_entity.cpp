@@ -29,6 +29,7 @@ void LivingEntity::Jump() {
 }
 
 bool LivingEntity::isAirborne(const Map& map) const {
+	const auto size = getCollisionSize();
 	constexpr float eps = 0.001f;
 	const float halfX = size.x * 0.5f - eps;
 	const float halfZ = size.z * 0.5f - eps;

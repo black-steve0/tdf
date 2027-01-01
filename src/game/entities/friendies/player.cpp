@@ -4,11 +4,11 @@
 #include <iostream>
 
 Player::Player() {
-	size = {0.8f, 1.8f, 0.8f};
 	position = {0, 3, 0};
 }
 
 void Player::draw() {
+	const auto size = getSize();
 	DrawModelEx(
 		Models::Get(Entities::Player),
 		getWorldPosition(),
@@ -20,6 +20,7 @@ void Player::draw() {
 }
 
 Vector3 Player::getWorldPosition() const {
+	const auto size = getSize();
 	constexpr float kTileHalfHeight = 0.5f;
 
 	return {

@@ -2,6 +2,7 @@
 
 #include <cereal/archives/binary.hpp>
 #include <cereal/types/vector.hpp>
+#include <cereal/types/polymorphic.hpp>
 #include <cereal/types/string.hpp>
 
 #include "game.h"
@@ -21,7 +22,19 @@ fs::path tmp_dir = fs::current_path() / "data" / "tmp";
 fs::path quick_file = tmp_dir / "current.sav";
 
 constexpr char kMagic[4] = {'T', 'D', 'S', 'G'};
-constexpr int kVersion = 1;
+constexpr int kPreviousVersion = 2;
+constexpr int kVersionWithoutCamera = 3;
+constexpr int kVersion = 4;
+
+class Version2InputArchive final : public cereal::BinaryInputArchive {
+public:
+	using cereal::BinaryInputArchive::BinaryInputArchive;
+};
+
+class Version3InputArchive final : public cereal::BinaryInputArchive {
+public:
+	using cereal::BinaryInputArchive::BinaryInputArchive;
+};
 
 fs::path savePath(const std::string& filename) {
 	const fs::path name(filename);
@@ -73,12 +86,20 @@ bool readArchive(const fs::path& path, Game& game) {
 		return false;
 
 	int version = 0;
-	if (!readPod(in, version) || version != kVersion)
+	if (!readPod(in, version) || (version != kPreviousVersion && version != kVersionWithoutCamera && version != kVersion))
 		return false;
 
 	try {
-		cereal::BinaryInputArchive archive(in);
-		archive(game);
+		if (version == kPreviousVersion) {
+			Version2InputArchive archive(in);
+			archive(game);
+		} else if (version == kVersionWithoutCamera) {
+			Version3InputArchive archive(in);
+			archive(game);
+		} else {
+			cereal::BinaryInputArchive archive(in);
+			archive(game);
+		}
 	} catch (const std::exception&) {
 		return false;
 	}
@@ -87,6 +108,14 @@ bool readArchive(const fs::path& path, Game& game) {
 }
 
 } // namespace
+
+bool isVersion2Archive(const cereal::BinaryInputArchive& archive) {
+	return dynamic_cast<const Version2InputArchive*>(&archive) != nullptr;
+}
+
+bool hasCameraState(const cereal::BinaryInputArchive& archive) {
+	return !isVersion2Archive(archive) && dynamic_cast<const Version3InputArchive*>(&archive) == nullptr;
+}
 
 bool save(const std::string& filename, const Game& game) {
 	const fs::path path = savePath(filename);

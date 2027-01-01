@@ -2,6 +2,7 @@
 
 #include <raylib.h>
 #include <vector>
+#include "resources/save_fields.h"
 
 struct Map {
 public:
@@ -32,7 +33,7 @@ public:
 	void draw();
 
 	template <class Archive>
-	void serialize(Archive& ar) { ar(seed, map); }
+	void serialize(Archive& ar) { saves::archiveMutableFields(ar, *this); }
 
 protected:
 	static constexpr int Width = 25;

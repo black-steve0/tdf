@@ -44,26 +44,22 @@ int main() {
 	    if (IsKeyDown(KEY_LEFT_ALT) || IsKeyDown(KEY_RIGHT_ALT))
 	      mods |= Rml::Input::KM_ALT;
 		
-	    const Vector2 mouse = GetMousePosition();
-		
-	    context->ProcessMouseMove((int)mouse.x, (int)mouse.y, mods);
-		
-	    if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT))
-	      context->ProcessMouseButtonDown(0, mods);
-	    if (IsMouseButtonReleased(MOUSE_BUTTON_LEFT))
-	      context->ProcessMouseButtonUp(0, mods);
-	    if (IsMouseButtonPressed(MOUSE_BUTTON_RIGHT))
-	      context->ProcessMouseButtonDown(1, mods);
-	    if (IsMouseButtonReleased(MOUSE_BUTTON_RIGHT))
-	      context->ProcessMouseButtonUp(1, mods);
-	    if (const float wheel = GetMouseWheelMove(); wheel != 0.0f)
-	      context->ProcessMouseWheel(-wheel, mods);
-
 		UIInput::ProcessKeyboard(context, mods);
 		if (IsKeyPressed(KEY_ESCAPE))
 			UI::PressBack();
 		if (IsKeyPressed(KEY_F11))
 			ToggleFullscreen();
+
+		auto& view = game.GetCameraState();
+		if (inGame && IsKeyPressed(KEY_F5))
+			view.firstPerson = !view.firstPerson;
+
+		const Vector2 mouse = GetMousePosition();
+		const bool firstPersonInput = inGame && running && view.firstPerson;
+		UIInput::ProcessMouse(context, mods, firstPersonInput);
+		const bool captureChanged = UpdateCursorCapture(view.firstPerson);
+		const bool allowInteraction = wasInGame &&
+			firstPersonInput == (inGame && running && view.firstPerson);
 		context->Update();
 
 		BeginDrawing();
@@ -73,7 +69,7 @@ int main() {
 				game.handleInput();
 				game.update();
 			}
-			renderGame(game, context, wasInGame);
+			renderGame(game, context, mouse, allowInteraction, allowInteraction && !captureChanged);
 			DrawCircleV({(float)Window::windowWidth/2, (float)Window::windowHeight/2}, 2, RAYWHITE);
 		} else {
 			ClearBackground(RAYWHITE);

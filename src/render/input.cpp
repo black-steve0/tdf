@@ -22,6 +22,32 @@ namespace UIInput {
         }
     }
 
+    void ProcessMouse(Rml::Context* context, int modifiers, bool captured) {
+        static bool wasCaptured = false;
+        if (captured) {
+            if (!wasCaptured) {
+                context->ProcessMouseLeave();
+                context->ProcessMouseButtonUp(0, modifiers);
+            }
+            wasCaptured = true;
+            return;
+        }
+        wasCaptured = false;
+
+        const Vector2 mouse = GetMousePosition();
+        context->ProcessMouseMove(static_cast<int>(mouse.x), static_cast<int>(mouse.y), modifiers);
+        if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT))
+            context->ProcessMouseButtonDown(0, modifiers);
+        if (IsMouseButtonReleased(MOUSE_BUTTON_LEFT))
+            context->ProcessMouseButtonUp(0, modifiers);
+        if (IsMouseButtonPressed(MOUSE_BUTTON_RIGHT))
+            context->ProcessMouseButtonDown(1, modifiers);
+        if (IsMouseButtonReleased(MOUSE_BUTTON_RIGHT))
+            context->ProcessMouseButtonUp(1, modifiers);
+        if (const float wheel = GetMouseWheelMove(); wheel != 0.0f)
+            context->ProcessMouseWheel(-wheel, modifiers);
+    }
+
     void ProcessKeyboard(Rml::Context* context, int modifiers) {
         constexpr int keys[] = {
             KEY_BACKSPACE, KEY_TAB, KEY_ENTER, KEY_ESCAPE,
